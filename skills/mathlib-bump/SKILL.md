@@ -6,7 +6,8 @@ description: >-
   deprecation warning to grep for — `unsolved goals`, `made no progress`, `unknown
   constant`, `Function expected`. A symptom → cause → fix catalog of the no-warning
   breakages. Windows: v4.29.1 → v4.31.0, a provisional v4.31.0 → v4.32.0 draft, and
-  v4.32.0 → v4.33.1 (whose headline hazard is 303 aliases deleted with no deprecation).
+  v4.32.0 → v4.33.1 (whose headline hazard is 303 aliases deleted with no deprecation), and
+  v4.33.1 → v4.36.0 (2553 deleted names, a reused `Finset.prod_le_prod`, opaque-by-module `Real`).
 ---
 
 # mathlib bump cookbook
@@ -73,6 +74,13 @@ Open the catalog matching the version pair:
   **crossed**, and dropping the prime silently selects the other lemma. The companion
   [`v4.32.0-to-v4.33.1-deleted-aliases.tsv`](v4.32.0-to-v4.33.1-deleted-aliases.tsv) is the full
   generated old → new table with ecosystem usage counts.
+- [`v4.33.1-to-v4.36.0.md`](v4.33.1-to-v4.36.0.md) — a three-release hop (v4.34, v4.35, v4.36).
+  2553 names whose deprecation cycle ended, so **save a build log at the old pin first**: its warnings
+  are the port script. Two traps no deletion table sees: entry **A** (`Finset.prod_le_prod` now names
+  the *monoid* lemma, so an old call on `ℝ` fails with `failed to synthesize MulLeftMono ℝ`; the
+  semiring lemma is `prod_le_prod₀`) and entry **D** (`Real` arithmetic is opaque only to `module`
+  files, so plain files hit `maxRecDepth` on big `Fin` sums). Companion table:
+  [`v4.33.1-to-v4.36.0-deleted-aliases.tsv`](v4.33.1-to-v4.36.0-deleted-aliases.tsv).
 
 Each entry gives the error you see, what changed underneath, and a minimal fix. In the mature catalog,
 the patterns are grouped:
